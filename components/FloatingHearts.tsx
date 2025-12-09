@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 const FloatingHearts: React.FC = () => {
-  const [hearts, setHearts] = useState<{ id: number; left: number; delay: number; scale: number }[]>([]);
-
-  useEffect(() => {
-    const newHearts = Array.from({ length: 15 }).map((_, i) => ({
+  // Use lazy state initialization to create hearts only once on mount
+  const [hearts] = useState(() => 
+    Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       left: Math.random() * 100,
       delay: Math.random() * 5,
       scale: 0.5 + Math.random() * 0.5,
-    }));
-    setHearts(newHearts);
-  }, []);
+    }))
+  );
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">

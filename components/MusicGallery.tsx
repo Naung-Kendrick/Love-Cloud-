@@ -44,6 +44,14 @@ const MusicGallery: React.FC = () => {
     setEditForm({});
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      saveSong();
+    } else if (e.key === 'Escape') {
+      cancelEditing();
+    }
+  };
+
   return (
     <div className="max-w-2xl mx-auto p-4">
       <h2 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
@@ -68,7 +76,7 @@ const MusicGallery: React.FC = () => {
                 
                 <div className="flex-1 min-w-0 mr-4">
                   {isEditing ? (
-                    <div className="space-y-2">
+                    <div className="space-y-2" onKeyDown={handleKeyDown}>
                       <input
                         type="text"
                         value={editForm.title || ''}

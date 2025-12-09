@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 interface PasscodeScreenProps {
@@ -8,6 +8,15 @@ interface PasscodeScreenProps {
 const PasscodeScreen: React.FC<PasscodeScreenProps> = ({ onUnlock }) => {
   const [input, setInput] = useState('');
   const [error, setError] = useState('');
+
+  // Clear error message automatically with cleanup to avoid memory leaks
+  useEffect(() => {
+    let timer: number;
+    if (error) {
+      timer = setTimeout(() => setError(''), 3000);
+    }
+    return () => clearTimeout(timer);
+  }, [error]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,7 +28,6 @@ const PasscodeScreen: React.FC<PasscodeScreenProps> = ({ onUnlock }) => {
       onUnlock();
     } else {
       setError('Oops! Wrong magic word, princess. 💔');
-      setTimeout(() => setError(''), 3000);
     }
   };
 
